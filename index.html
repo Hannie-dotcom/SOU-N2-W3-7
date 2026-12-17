@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOUMATOME N2 - KANJI | Tuần 3 • Ngày 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-primary: #d96b8a;
+      --pink-hover: #c45675;
+      --pink-light: #fdf2f5;
+      --pink-border: #f3d5de;
+      --text-main: #2d2427;
+      --text-muted: #7a686e;
+      --green-bg: #eafaf1;
+      --green-border: #2ecc71;
+      --green-text: #1e8449;
+      --red-bg: #fdedec;
+      --red-border: #e74c3c;
+      --red-text: #b03a2e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Noto Sans JP', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: #f8e6ec;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 192, 203, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 182, 193, 0.5) 0%, transparent 50%),
+        linear-gradient(135deg, #fceef2 0%, #f5d6e0 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      background: linear-gradient(135deg, #ffc2d1, #ffb3c6);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      width: 100%;
+      max-width: 620px;
+      border-radius: 20px;
+      padding: 32px 36px;
+      box-shadow: 0 14px 36px rgba(217, 107, 138, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed var(--pink-border);
+      margin-bottom: 22px;
+    }
+
+    .subtitle {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .lesson-tag {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: #fff;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    select:focus {
+      border-color: var(--pink-primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--pink-primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 6px 16px rgba(217, 107, 138, 0.28);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      background: var(--pink-light);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #fae3ea;
+    }
+
+    /* Màn hình Quiz */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #f5e6eb;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--pink-primary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background: var(--pink-light);
+      border-left: 5px solid var(--pink-primary);
+      border-radius: 12px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .q-direction {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .q-prompt {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 1px;
+    }
+
+    .q-context {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      font-family: 'Noto Sans JP', 'Quicksand', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding: 15px 14px;
+      background: #fff;
+      border: 1.5px solid #eadce0;
+      border-radius: 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pink-primary);
+      background: var(--pink-light);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    /* Hộp giải thích chi tiết */
+    .explanation-box {
+      background: #fff9fb;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .exp-header {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-header.ok { color: var(--green-text); }
+    .exp-header.no { color: var(--red-text); }
+
+    .exp-word-info {
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #f2dfe5;
+      margin-bottom: 10px;
+    }
+
+    .exp-distractors {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .exp-distractors li {
+      margin-left: 18px;
+      margin-top: 3px;
+    }
+
+    /* Màn hình kết quả & Cảm ơn */
+    .finish-banner {
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+    }
+
+    .finish-icon {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+    }
+
+    .finish-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 6px;
+    }
+
+    .finish-thanks {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .score-badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--pink-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 8px 20px;
+      border-radius: 99px;
+      border: 1.5px solid var(--pink-border);
+    }
+
+    .summary-table-wrap {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid var(--pink-border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--pink-light);
+      color: var(--pink-primary);
+      font-weight: 700;
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid #f4e6ea;
+      font-family: 'Noto Sans JP', 'Quicksand', sans-serif;
+    }
+
+    .status-dot {
+      font-weight: 700;
+    }
+    .status-dot.pass { color: var(--green-text); }
+    .status-dot.fail { color: var(--red-text); }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-row button {
+      flex: 1;
+      margin-top: 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 20px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .q-prompt { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="subtitle">SOUMATOME N2</div>
+      <div class="title">🌸 KANJI 🌸</div>
+    </div>
+
+    <!-- MÀN HÌNH 1: THIẾT LẬP -->
+    <div id="setup-screen">
+      <div class="lesson-tag">Tuần 3 • Ngày 7 (実戦問題)</div>
+
+      <div class="form-group">
+        <label class="form-label" for="count-select">Số câu mỗi lượt</label>
+        <select id="count-select">
+          <option value="10">10 câu</option>
+          <option value="20" selected>20 câu</option>
+          <option value="28">Tất cả (28 câu)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="mode-select">Dạng câu hỏi</label>
+        <select id="mode-select">
+          <option value="mixed" selected>Trộn 2 chiều ngẫu nhiên</option>
+          <option value="k2h">Kanji → Cách đọc Hiragana</option>
+          <option value="h2k">Cách đọc Hiragana → Kanji</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" onclick="startQuiz()">Bắt đầu luyện tập ➔</button>
+    </div>
+
+    <!-- MÀN HÌNH 2: LÀM BÀI -->
+    <div id="quiz-screen" class="hidden">
+      <div class="quiz-meta">
+        <span id="progress-text">Câu 1 / 20</span>
+        <span id="score-text">Điểm: 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-box">
+        <div id="q-direction" class="q-direction">Kanji ➔ Cách đọc Hiragana</div>
+        <div id="q-prompt" class="q-prompt">領収書</div>
+        <div id="q-context" class="q-context"></div>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+
+      <div id="explanation-box" class="explanation-box">
+        <div id="exp-header" class="exp-header"></div>
+        <div id="exp-word-info" class="exp-word-info"></div>
+        <div class="exp-distractors">
+          <strong>Phân tích các lựa chọn khác:</strong>
+          <ul id="exp-distractor-list"></ul>
+        </div>
+      </div>
+
+      <button id="next-btn" class="btn-primary hidden" onclick="nextQuestion()">Câu tiếp theo ➔</button>
+    </div>
+
+    <!-- MÀN HÌNH 3: KẾT THÚC & CẢM ƠN -->
+    <div id="result-screen" class="hidden">
+      <div class="finish-banner">
+        <div class="finish-icon">🎉🌸🎊</div>
+        <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+        <p class="finish-thanks">
+          Cảm ơn bạn đã chăm chỉ luyện tập hết nội dung <strong>Tuần 3 • Ngày 7</strong>.<br />
+          Bạn đã đi đến trang cuối cùng của bài học rồi!
+        </p>
+        <div id="final-score" class="score-badge">Kết quả: 18 / 20 câu đúng</div>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Kanji</th>
+              <th>Hiragana</th>
+              <th>Nghĩa</th>
+              <th>KQ</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button id="retry-wrong-btn" class="btn-secondary hidden" onclick="retryWrong()">Ôn lại câu sai</button>
+        <button class="btn-primary" onclick="resetToSetup()">Làm lượt mới ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dữ liệu 28 từ vựng/câu hỏi Tuần 3 • Ngày 7 (実戦問題 & コラム 記号的な漢字 未⇔済)
+    const VOCAB_DATA = [
+      { kanji: "領収", hira: "りょうしゅう", hv: "LĨNH THU", meaning: "Thu nhận, biên lai thu tiền", example: "レジで領収書を発行してもらう。", dHira: ["りょしゅう", "りょうしゅ", "りょしゅ"], dKanji: ["料収", "領集", "良収"] },
+      { kanji: "殿", hira: "どの", hv: "ĐIỆN", meaning: "Ngài / Ông / Bà (dùng trong văn bản hành chính)", example: "内田清殿", dHira: ["さま", "くん", "でん"], dKanji: ["様", "君", "氏"] },
+      { kanji: "番号", hira: "ばんごう", hv: "PHIÊN HIỆU", meaning: "Số hiệu, mã số", example: "処方せん引換券番号を確認する。", dHira: ["ばんご", "ばごう", "ぽんご"], dKanji: ["記号", "符号", "信号"] },
+      { kanji: "金額", hira: "きんがく", hv: "KIM NGẠCH", meaning: "Số tiền, khoản tiền", example: "合計金額は4,200円です。", dHira: ["ねだん", "かかく", "りょうきん"], dKanji: ["金庫", "価格", "料金"] },
+      { kanji: "お越し", hira: "おこし", hv: "VIỆT", meaning: "Việc đến nơi (kính ngữ)", example: "千葉からお越しの田畑様、お連れ様がお待ちです。", dHira: ["おたし", "おかし", "おとし"], dKanji: ["お起こし", "お送り", "お持ち"] },
+      { kanji: "埋め立てて", hira: "うめたてて", hv: "MAI LẬP", meaning: "San lấp, lấp (biển/đất)", example: "海を埋め立てて空港を建てる。", dHira: ["おめたてて", "ゆめたてて", "ぬめたてて"], dKanji: ["売り立てて", "組み立てて", "立て替えて"] },
+      { kanji: "必ず", hira: "かならず", hv: "TẤT", meaning: "Nhất định, chắc chắn phải", example: "この資料は必ずご持参ください。", dHira: ["かねらず", "からなず", "かれなず"], dKanji: ["必死", "必要", "心ず"] },
+      { kanji: "異なります", hira: "ことなります", hv: "DỊ", meaning: "Khác với, khác biệt", example: "写真は実物とは少し異なります。", dHira: ["かさなります", "ともなります", "いなります"], dKanji: ["重なります", "伴います", "変わります"] },
+      { kanji: "平等", hira: "びょうどう", hv: "BÌNH ĐẲNG", meaning: "Bình đẳng, công bằng", example: "男女平等に仕事の機会があたえられる。", dHira: ["へいとう", "ひょうとう", "べいどう"], dKanji: ["均等", "対等", "平均"] },
+      { kanji: "迷子", hira: "まいご", hv: "MÊ TỬ", meaning: "Trẻ lạc, người bị lạc đường", example: "迷子のお知らせをいたします。", dHira: ["めいし", "めいご", "まいこ"], dKanji: ["迷信", "迷惑", "小人"] },
+      { kanji: "各位", hira: "かくい", hv: "CÁC VỊ", meaning: "Quý vị / Tất cả mọi người liên quan", example: "関係者各位 サーバー停止のお知らせです。", dHira: ["きゃくい", "めいい", "かくし"], dKanji: ["客位", "名位", "角位"] },
+      { kanji: "ご協力", hira: "ごきょうりょく", hv: "HIỆP LỰC", meaning: "Sự hợp tác", example: "アンケートにご協力お願いします。", dHira: ["ごきょうりよく", "ごぎょうりょく", "ごじょりょく"], dKanji: ["ご共力", "ご強力", "ご助力"] },
+      { kanji: "お参り", hira: "おまいり", hv: "THAM", meaning: "Đi lễ, đi viếng (chùa, đền)", example: "正月は多くの人々がお寺や神社にお参りする。", dHira: ["おまより", "おことわり", "おまわり"], dKanji: ["お迷り", "お断り", "お周り"] },
+      { kanji: "有効", hira: "ゆうこう", hv: "HỮU HIỆU", meaning: "Có hiệu lực, còn hạn", example: "このカードの有効期限は1年です。", dHira: ["はっこう", "りゅうこう", "ようこう"], dKanji: ["発行", "流行", "用効"] },
+      { kanji: "延びた", hira: "のびた", hv: "DIÊN", meaning: "Bị hoãn / kéo dài sang sau", example: "訓練は雨で来週に延びた。", dHira: ["ふるびた", "ひらびた", "むすびた"], dKanji: ["震びた", "平びた", "結びた"] },
+      { kanji: "開封", hira: "かいふう", hv: "KHAI PHONG", meaning: "Mở phong bì / bóc bao bì", example: "手紙を開封する。", dHira: ["かいき", "かいちょう", "かいよう"], dKanji: ["開記", "開頂", "開葉"] },
+      { kanji: "当日", hira: "とうじつ", hv: "ĐƯƠNG NHẬT", meaning: "Đúng ngày hôm đó", example: "試験当日は駅が込むので、帰りの切符も買っておいたほうがいい。", dHira: ["へいじつ", "ほんじつ", "げんじつ"], dKanji: ["平日", "本日", "現日"] },
+      { kanji: "水道管", hira: "すいどうかん", hv: "THỦY ĐẠO QUẢN", meaning: "Đường ống nước máy", example: "今朝は寒さで水道管が凍っている。", dHira: ["すいとうかん", "すいどうだん", "すいどうぞう"], dKanji: ["水道断", "水道枝", "水道蔵"] },
+      { kanji: "スイス製", hira: "スイスせい", hv: "CHẾ", meaning: "Sản xuất tại Thụy Sĩ", example: "これはスイス製の時計です。", dHira: ["スイスさく", "スイスこ", "スイスせいび"], dKanji: ["スイス個", "スイス作", "スイス整"] },
+      { kanji: "袋", hira: "ふくろ", hv: "ĐẠI", meaning: "Túi, bao", example: "コンビニで「袋にお入れしますか。」と聞かれた。", dHira: ["よう", "そう", "ころも"], dKanji: ["容", "装", "衣"] },
+      { kanji: "受話器", hira: "じゅわき", hv: "THỤ THOẠI KHÍ", meaning: "Ống nghe điện thoại", example: "電話の受話器を取る。", dHira: ["じゅわぎ", "うけわき", "しゅわき"], dKanji: ["受話機", "受話記", "受話気"] },
+      { kanji: "限度額", hira: "げんどがく", hv: "HẠN ĐỘ NGẠCH", meaning: "Hạn mức (số tiền tối đa)", example: "お客様のクレジットのご利用限度額は80万円です。", dHira: ["げんどりょう", "げんどだい", "げんどきん"], dKanji: ["限度料", "限度代", "限度金"] },
+      { kanji: "商品券", hira: "しょうひんけん", hv: "THƯƠNG PHẨM KHOÁN", meaning: "Phiếu mua hàng / phiếu quà tặng", example: "これはさくらスーパーの商品券です。", dHira: ["しょうひんげん", "じょうひんけん", "しょひんけん"], dKanji: ["乗車券", "整理券", "食券"] },
+      { kanji: "利用", hira: "りよう", hv: "LỢI DỤNG", meaning: "Sử dụng, dùng", example: "全国の店で利用できて、500円までの買い物ができます。", dHira: ["ゆうこう", "しゅうりょう", "かいよう"], dKanji: ["有効", "使用", "採用"] },
+      { kanji: "交換", hira: "こうかん", hv: "GIAO HOÁN", meaning: "Đổi, trao đổi", example: "ただし、現金に交換はできません。", dHira: ["へんかん", "こうがん", "ごうかん"], dKanji: ["変換", "交代", "変更"] },
+      { kanji: "翌日", hira: "よくじつ", hv: "DỰC NHẬT", meaning: "Ngày hôm sau", example: "注文した商品は翌日に届きます。", dHira: ["さくじつ", "ぜんじつ", "みょうにち"], dKanji: ["昨日", "前日", "明日"] },
+      { kanji: "消毒", hira: "しょうどく", hv: "TIÊU ĐỘC", meaning: "Khử trùng, sát trùng", example: "けがをした所を消毒する。", dHira: ["ちゅうどく", "しょうとく", "じょうどく"], dKanji: ["中毒", "気の毒", "防毒"] },
+      { kanji: "笑顔", hira: "えがお", hv: "TIẾU NHAN", meaning: "Nụ cười, gương mặt tươi cười", example: "いつも笑顔で挨拶をする。", dHira: ["わらがお", "しょうかお", "えかお"], dKanji: ["涙顔", "真顔", "泣き顔"] }
+    ];
+
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let history = [];
+
+    function spawnPetals() {
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = Math.random() * 10 + 8;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 7 + 7) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        document.body.appendChild(p);
+      }
+    }
+    spawnPetals();
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestion(item, mode) {
+      const actualMode = mode === 'mixed' ? (Math.random() < 0.5 ? 'k2h' : 'h2k') : mode;
+      if (actualMode === 'k2h') {
+        const options = shuffle([item.hira, ...item.dHira]);
+        return {
+          item,
+          type: 'k2h',
+          directionLabel: 'Kanji ➔ Cách đọc Hiragana',
+          prompt: item.kanji,
+          context: item.example,
+          correct: item.hira,
+          options
+        };
+      } else {
+        const options = shuffle([item.kanji, ...item.dKanji]);
+        return {
+          item,
+          type: 'h2k',
+          directionLabel: 'Cách đọc Hiragana ➔ Kanji',
+          prompt: item.hira,
+          context: `Nghĩa: ${item.meaning}`,
+          correct: item.kanji,
+          options
+        };
+      }
+    }
+
+    function startQuiz(customItems = null) {
+      const count = parseInt(document.getElementById('count-select').value, 10);
+      const mode = document.getElementById('mode-select').value;
+
+      const sourcePool = customItems ? customItems : shuffle(VOCAB_DATA).slice(0, count);
+      sessionQuestions = sourcePool.map(item => buildQuestion(item, mode));
+      currentIndex = 0;
+      score = 0;
+      history = [];
+
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+
+      document.getElementById('progress-text').textContent = `Câu ${currentIndex + 1} / ${total}`;
+      document.getElementById('score-text').textContent = `Điểm: ${score}`;
+      document.getElementById('progress-fill').style.width = `${(currentIndex / total) * 100}%`;
+
+      document.getElementById('q-direction').textContent = q.directionLabel;
+      document.getElementById('q-prompt').textContent = q.prompt;
+      document.getElementById('q-context').textContent = q.context;
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(btn, opt);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('explanation-box').style.display = 'none';
+      document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function selectOption(selectedBtn, chosenValue) {
+      const q = sessionQuestions[currentIndex];
+      const isCorrect = chosenValue === q.correct;
+
+      if (isCorrect) score++;
+      history.push({ item: q.item, isCorrect });
+
+      document.getElementById('score-text').textContent = `Điểm: ${score}`;
+
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === q.correct) {
+          btn.classList.add('correct');
+        } else if (btn === selectedBtn && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      const expBox = document.getElementById('explanation-box');
+      const expHeader = document.getElementById('exp-header');
+      const expWordInfo = document.getElementById('exp-word-info');
+      const expList = document.getElementById('exp-distractor-list');
+
+      expHeader.className = 'exp-header ' + (isCorrect ? 'ok' : 'no');
+      expHeader.textContent = isCorrect
+        ? '✔ Chính xác! Bạn đã chọn đúng đáp án.'
+        : `✘ Chưa đúng rồi! Đáp án đúng là: ${q.correct}`;
+
+      expWordInfo.innerHTML = `
+        <div><strong>${q.item.kanji}</strong>（${q.item.hira}） — Hán Việt: <strong>[${q.item.hv}]</strong></div>
+        <div>Nghĩa tiếng Việt: <strong>${q.item.meaning}</strong></div>
+        <div style="color:#666; font-size:0.86rem; margin-top:4px;">Ví dụ: ${q.item.example}</div>
+      `;
+
+      expList.innerHTML = '';
+      const wrongOptions = q.options.filter(o => o !== q.correct);
+      wrongOptions.forEach(w => {
+        const li = document.createElement('li');
+        if (q.type === 'k2h') {
+          li.textContent = `「${w}」: Sai cách đọc âm On/Kun hoặc nhầm biến âm của từ ${q.item.kanji}.`;
+        } else {
+          const found = VOCAB_DATA.find(v => v.kanji === w);
+          li.textContent = found
+            ? `「${w}」(${found.hira}): có nghĩa là "${found.meaning}".`
+            : `「${w}」: Sai mặt chữ Hán của từ đọc là "${q.item.hira}".`;
+        }
+        expList.appendChild(li);
+      });
+
+      expBox.style.display = 'block';
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = currentIndex === sessionQuestions.length - 1 ? 'Hoàn thành & Xem kết quả 🎉' : 'Câu tiếp theo ➔';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < sessionQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('progress-fill').style.width = '100%';
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      const total = sessionQuestions.length;
+      document.getElementById('final-score').textContent = `Kết quả: ${score} / ${total} câu đúng`;
+
+      const tbody = document.getElementById('summary-tbody');
+      tbody.innerHTML = '';
+
+      history.forEach((entry, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${entry.item.kanji}</strong></td>
+          <td>${entry.item.hira}</td>
+          <td>${entry.item.meaning}</td>
+          <td class="status-dot ${entry.isCorrect ? 'pass' : 'fail'}">${entry.isCorrect ? '✔ Đúng' : '✘ Sai'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const wrongItems = history.filter(h => !h.isCorrect).map(h => h.item);
+      const retryBtn = document.getElementById('retry-wrong-btn');
+      if (wrongItems.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `Ôn lại ${wrongItems.length} câu sai`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+
+    function retryWrong() {
+      const wrongItems = history.filter(h => !h.isCorrect).map(h => h.item);
+      if (wrongItems.length > 0) {
+        startQuiz(wrongItems);
+      }
+    }
+
+    function resetToSetup() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('setup-screen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
